@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Portfolio</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}" />
+</head>
+<body>
+    <header>
+        <div class="logo">VAISHNAVI</div>
+        <button class="contact-btn">Contact</button>
+    </header>
+
+    <main>
+        <div class="title-section">
+            <h1>WEB DEVELOPER</h1>
+            <div class="location">
+                <p>BASED <br />IN <br />INDIA</p>
+            </div>
+        </div>
+
+        <div class="bio-section">
+            <p class="bio">
+                I am a passionate web developer with a strong background in creating
+                <span style="color: rgb(180, 14, 128);">dynamic and responsive websites.</span>
+                With expertise in <span style="color: rgb(65, 5, 120);">HTML, CSS, JavaScript, and various frameworks</span>,
+                I strive to deliver high-quality web solutions that meet client needs and exceed expectations.
+                <span style="color: blueviolet;">My goal is to continuously learn and grow in the ever-evolving field of web development while contributing to innovative projects.</span>
+            </p>
+        </div>
+
+        <div class="scroll-down"></div>
+
+        <spline-viewer class="planet-3d" url="https://prod.spline.design/j2aoha9WSxTfyvrd/scene.splinecode"></spline-viewer>
+    </main>
+
+    <section class="about-section">
+        <h1 class="about-title">ABOUT ME</h1>
+
+        <div class="bento-grid">
+            <div class="card intro">
+                <h2 class="card-title">Hii there, I'm Vaishnavi</h2>
+                <p class="card-description">
+                   I am a dedicated and detail-oriented Web Developer with a strong foundation in building responsive and user-friendly web applications. I have hands-on experience with HTML, CSS, and JavaScript, along with exposure to modern frameworks, which enables me to create dynamic and interactive interfaces. I also possess basic backend knowledge using technologies like Django, allowing me to understand full-stack development and integrate efficient functionality into applications.
+                   <br>
+
+I am a quick learner and highly motivated individual who is always eager to explore new technologies and enhance my technical skills. I enjoy solving problems, working collaboratively in team environments, and delivering quality results. My goal is to contribute to innovative projects, gain practical industry experience, and continuously grow as a professional developer in a challenging and dynamic environment.
+<br>
+I am particularly interested in writing clean, maintainable code and following best practices to ensure scalability and performance. I pay close attention to detail when designing user interfaces, aiming to deliver seamless user experiences across different devices and browsers. My understanding of version control systems like Git allows me to collaborate effectively with teams and manage project workflows efficiently. I am also familiar with debugging techniques and continuously strive to improve code quality through testing and optimization.
+<br>
+Beyond technical skills, I bring strong communication and time-management abilities, which help me stay organized and meet deadlines in fast-paced environments. I am open to feedback and always look for opportunities to learn from peers and mentors. I am passionate about building impactful digital solutions and contributing to meaningful projects that solve real-world problems. With a proactive mindset and dedication to continuous improvement, I am committed to growing both personally and professionally in the field of web development.
+                </p>
+                <div class="model-box">
+                    <spline-viewer url="https://prod.spline.design/h0WNwWq-5dYQuCAu/scene.splinecode"></spline-viewer>
+                </div>
+            </div>
+
+            <div class="card tech">
+                <h2 class="card-title">TECHNICAL SKILLS</h2>
+                <p class="card-description">
+                    Proficient in HTML, CSS, and JavaScript, with a strong understanding of core web development concepts and best practices.
+Experienced in modern frontend frameworks such as React.js and Vue.js, including component-based architecture, state management, and reusable UI design.
+Skilled in building responsive and mobile-friendly web applications using techniques like media queries, Flexbox, and CSS Grid.
+Basic backend development experience using Django and Node.js, including RESTful API integration and server-side logic.
+Familiar with version control systems like Git, including branching, merging, and collaborative workflows using platforms like GitHub.
+Strong understanding of cross-browser compatibility and ability to debug UI issues across different devices and browsers.
+Experience with API integration, handling JSON data, and working with third-party services.
+Knowledge of web performance optimization techniques such as lazy loading, code splitting, and minimizing load times.
+Familiarity with database basics (SQL/NoSQL) and handling data storage and retrieval.
+Strong problem-solving and debugging skills, with the ability to analyze issues and implement efficient solutions.
+Understanding of software development lifecycle (SDLC) and agile methodologies.
+Ability to write clean, maintainable, and scalable code following industry standards.
+Experience working in team environments, collaborating with designers, developers, and stakeholders.
+Effective communication skills, with the ability to understand client requirements and translate them into technical solutions.
+Continuous learner with a passion for staying updated on latest web technologies and trends.
+
+                </p>
+            </div>
+
+            <div class="card time">
+                <h2 class="card-title">TIME MANAGEMENT</h2>
+                <p class="card-text">
+                    Based in India and open to remote work worldwide, I am available to collaborate on projects across different time zones.
+                </p>
+                <button class="btn">Contact Me</button>
+            </div>
+
+            <div class="card passion">
+                <h2 class="card-title">PASSION</h2>
+                <p class="card-text">
+                    I have a deep passion for creating innovative web solutions and staying updated with the latest technologies and trends in the industry.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-section">
+        <h3>MY PROJECTS</h3>
+        <div class="project-list">
+            {% for project in projects %}
+            <article class="project-item">
+                <video class="project-video" loop playsinline muted preload="none" src="{% static project.video_file %}"></video>
+                <div class="project-text">
+                    <h4>{{ project.title }}</h4>
+                    <p>{{ project.description }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="talk-section" class="talk-section">
+        <h2>Let’s Talk</h2>
+        <div class="talk-grid">
+            <div class="contact-details">
+                <h3>Reach me directly</h3>
+                <p><strong>Work phone:</strong> +91 8971314646</p>
+                <p><strong>email:</strong> vjk_5656@gmail.com</p>
+                <p><strong>Instagram:</strong> vjk_5656 </p>
+                <p><strong>Telegram:</strong> vjk_5656</p>
+                <p><strong>Twitter:</strong> vjk_5656r</p>
+                <p><strong>LinkedIn:</strong> linkedin.com/in/your_linkedin</p>
+            </div>
+            <div class="contact-form-wrapper">
+                {% if messages %}
+                <div class="form-messages">
+                    {% for message in messages %}
+                    <div class="form-message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <h3>Send me a message</h3>
+                <form method="post" action="#talk-section" class="contact-form">
+                    {% csrf_token %}
+                    {{ contact_form.name }}
+                    {{ contact_form.email }}
+                    {{ contact_form.phone }}
+                    {{ contact_form.message }}
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <button type="button" id="toggle-messages-btn" class="submit-btn secondary-btn">SHOW SENT MESSAGES</button>
+                </form>
+                <div id="messages-panel" class="messages-panel" hidden>
+                    {% if contact_messages %}
+                    <h4>Sent messages</h4>
+                    <ul class="message-list">
+                        {% for contact in contact_messages %}
+                        <li class="message-item">
+                            <span class="message-meta">{{ contact.name }} ({{ contact.email }}) - {{ contact.created_at|date:'M d, Y H:i' }}</span>
+                            <p>{{ contact.message }}</p>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p>No messages have been sent yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.73/build/spline-viewer.js"></script>
+    <script src="{% static 'main/js/app.js' %}"></script>
+</body>
+</html>
